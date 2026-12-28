@@ -44,16 +44,18 @@ async function firmar(rutas) {
 }
 async function cargar() {
   const de = (t, c = "*") => sb.from(t).select(c);
-  const [perfil, proyectos, motores, refs, memoria, inv, voces] = await Promise.all([
+  const [perfil, proyectos, motores, refs, memoria, inv, voces, portadas] = await Promise.all([
     de("perfiles", "rol").eq("id", S.yo.id).maybeSingle().then(ok),
     de("proyectos", "id,titulo,tipo,estilo,minutos,automatico,creado,trabajos(estado,progreso,fase,id),preguntas(respuesta)").order("creado", {ascending: false}).limit(100).then(ok),
     de("motores").order("latido", {ascending: false}).limit(1).then(ok),
     de("referencias").eq("dueno", S.yo.id).order("creado", {ascending: false}).limit(500).then(ok),
     de("memoria").eq("dueno", S.yo.id).order("id", {ascending: false}).limit(300).then(ok),
     de("investigaciones").eq("dueno", S.yo.id).order("id", {ascending: false}).limit(60).then(ok),
-    de("voces").eq("dueno", S.yo.id).neq("estado", "borrar").order("creado").then(r => r.data || [])]);
+    de("voces").eq("dueno", S.yo.id).neq("estado", "borrar").order("creado").then(r => r.data || []),
+    de("archivos", "proyecto,ruta").eq("tipo", "cuadro").eq("orden", 1).limit(200).then(r => r.data || [])]);
   Object.assign(S, {rol: perfil?.rol ?? "pendiente", proyectos, motor: motores[0] ?? null, refs, memoria, investigaciones: inv, voces});
-  await firmar(refs.map(r => r.ruta));
+  await firmar([...refs, ...portadas].map(r => r.ruta));
+  for (const p of proyectos) p.portada = S.urls[portadas.find(x => x.proyecto === p.id)?.ruta]?.u;
   if (S.rol === "admin") S.cuentas = ok(await de("perfiles", "id,correo,rol,creado").neq("id", S.yo.id).order("creado"));
 }
 async function abrir(id, forzar) {
