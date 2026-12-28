@@ -139,3 +139,14 @@ select option{background:#1b1832;color:#f4f2fb}
 .motor label:has(:checked){background:rgba(255,179,92,.13)}
 dialog::backdrop{background:#07060fd9}dialog img{border-radius:14px}
 @media(prefers-reduced-transparency:reduce){.panel,.pedido,.ficha,.reparto article,.vacio,.nuevo,.inspector,.pasos div,.tarjeta,.lado,header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#1c1933}}
+
+/* ---------- mapa de procesos y ajustes ---------- */
+#mapa[hidden]{display:none}
+.relojes{display:flex;gap:28px;flex-wrap:wrap}.relojes div{display:grid;gap:2px}.relojes b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:600}.relojes div+div b{font-size:20px;line-height:1.65;color:var(--suave)}
+.mapa{list-style:none;margin:0;padding:0;display:grid;gap:14px}.mapa li{display:grid;gap:5px}
+.progreso{height:6px;border-radius:3px;background:rgba(8,7,20,.6);overflow:hidden}.progreso i{display:block;height:100%;background:var(--suave);transform-origin:left;transition:transform .8s linear}
+.mapa .vivo .progreso i{background:var(--azul)}.mapa .listo .progreso i{background:var(--bien)}.mapa .mal .progreso i{background:var(--mal)}.mapa .vivo b{color:var(--azul)}
+.hallazgos{margin:10px 0 0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.45}
+.tira{display:grid;grid-template-columns:104px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:13px}.tira input{accent-color:var(--azul);width:100%}.tira output{text-align:right;color:var(--suave);font-variant-numeric:tabular-nums}
+.previa{width:100%;border-radius:12px;display:block;background:rgba(8,7,20,.55);min-height:120px}
+@media(prefers-reduced-motion:reduce){.progreso i{transition:none}}
