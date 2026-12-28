@@ -92,3 +92,4 @@ video{width:100%;max-height:70vh;background:#000;display:block;border-radius:var
 .app:not(.sola)~#trabajos{left:282px}
 .reparto{grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr))}
 @media(max-width:900px){.grupo{flex:none;max-width:130px}.app:not(.sola)~#trabajos{left:14px;bottom:74px}}
+.ch-m a{color:var(--azul)}.ch-m code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:5px}

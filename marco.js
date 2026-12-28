@@ -37,7 +37,7 @@ const Marco = (() => {
       <form class="ch-pie" id="ch-form"><textarea id="ch-texto" rows="1" maxlength="4000" aria-label="Escríbele a IA GRAFICA" placeholder="Escríbele a IA GRAFICA"></textarea><button class="b si" aria-label="Enviar">Enviar</button></form>`;
     if (si) { pintarChat(); leerChat(); }
   }
-  const linea = t => esc(t).replace(/^- (.*)$/gm, "• $1");
+  const linea = t => esc(t).replace(/^\s*[-*] (.*)$/gm, "• $1").replace(/^#+ (.*)$/gm, "<b>$1</b>").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/(.*): (https?:\/\/[^\s<]+)$/gm, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   function pintarChat() {
     const d = $("#ch-lista"); if (!d) return;
     const abajo = d.scrollHeight - d.scrollTop - d.clientHeight < 60 || C.primera, ult = C.l.length - 1;
