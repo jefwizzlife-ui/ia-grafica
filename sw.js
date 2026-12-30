@@ -1,5 +1,5 @@
 "use strict";
-// Puente entre la app y el computador del dueño. La app no nota la diferencia: pide lo mismo de siempre y aquí se consigue por el buzón privado.
+// Puente entre la app y el computador del dueño. La app no nota la diferencia: pide lo mismo de siempre y aquí se consigue por el buzón privado. v2
 const URL_ = "https://ijgosbhgeaiimqvjavdm.supabase.co", PUBLICA = "sb_publishable_jlSVeCht7nZsy35MAHk5yw_W2n6chMN";
 const BASE = new URL("./", self.location).pathname, APP = BASE + "app/";
 const dormir = ms => new Promise(r => setTimeout(r, ms));
