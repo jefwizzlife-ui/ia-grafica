@@ -1,5 +1,5 @@
 "use strict";
-// Dentro de la app en la web: mantiene viva la sesión y cuenta si el computador está prendido.
+// Dentro de la app en la web: mantiene viva la sesión y cuenta si el computador está prendido. v3
 self.IAWEB = true;
 (() => {
   const sb = supabase.createClient("https://ijgosbhgeaiimqvjavdm.supabase.co", "sb_publishable_jlSVeCht7nZsy35MAHk5yw_W2n6chMN");
